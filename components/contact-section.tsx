@@ -91,73 +91,18 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="py-20 bg-muted/30 relative overflow-hidden">
-      {/* Geometric Background Pattern */}
-      <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.04]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `
-            linear-gradient(45deg, transparent 45%, rgba(0,0,0,0.3) 50%, transparent 55%),
-            linear-gradient(-45deg, transparent 45%, rgba(0,0,0,0.3) 50%, transparent 55%),
-            radial-gradient(circle at 25% 75%, rgba(0,0,0,0.2) 2px, transparent 2px),
-            radial-gradient(circle at 75% 25%, rgba(0,0,0,0.2) 2px, transparent 2px)
-          `,
-          backgroundSize: '100px 100px, 100px 100px, 50px 50px, 50px 50px'
-        }} />
-      </div>
-      
-      {/* Floating contact-themed elements */}
-      <motion.div
-        animate={{ 
-          rotate: 360,
-          x: [0, 40, 0],
-          y: [0, -25, 0]
-        }}
-        transition={{ 
-          rotate: { duration: 20, repeat: Infinity, ease: "linear" },
-          x: { duration: 8, repeat: Infinity, ease: "easeInOut" },
-          y: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute top-32 right-20 w-16 h-16 border border-black/5 dark:border-white/5 rounded-full flex items-center justify-center"
-      >
-        <Mail className="h-6 w-6 text-black/10 dark:text-white/10" />
-      </motion.div>
-      
-      <motion.div
-        animate={{ 
-          rotate: -360,
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.6, 0.3]
-        }}
-        transition={{ 
-          rotate: { duration: 25, repeat: Infinity, ease: "linear" },
-          scale: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-          opacity: { duration: 5, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute bottom-40 left-20 w-12 h-12 border border-black/5 dark:border-white/5 rounded-lg flex items-center justify-center"
-      >
-        <Send className="h-5 w-5 text-black/10 dark:text-white/10" />
-      </motion.div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <motion.h2 
-            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-black via-gray-600 to-black dark:from-white dark:via-gray-400 dark:to-white bg-clip-text text-transparent"
-           
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">
             Get In Touch
-          </motion.h2>
-          <motion.div 
-            className="w-20 h-1 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 mx-auto mb-8"
-            animate={{ 
-              scaleX: [0, 1, 0],
-              rotateZ: [0, 180, 360]
-            }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          />
+          </h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-foreground to-muted-foreground mx-auto mb-8" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Ready to start your next project? Let's discuss how we can work together to bring your ideas to life.
           </p>
@@ -169,23 +114,10 @@ const ContactSection = () => {
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-8 relative"
+            className="space-y-8"
           >
-            {/* Decorative floating element */}
-            <motion.div
-              animate={{ 
-                rotate: 360,
-                scale: [1, 1.1, 1]
-              }}
-              transition={{ 
-                rotate: { duration: 20, repeat: Infinity, ease: "linear" },
-                scale: { duration: 4, repeat: Infinity, ease: "easeInOut" }
-              }}
-              className="absolute -top-6 -right-6 w-12 h-12 border border-black/5 dark:border-white/5 rounded-full"
-            />
-            
             <div>
-              <h3 className="text-2xl font-semibold mb-6 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
+              <h3 className="text-2xl font-semibold mb-6 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
                 Let's Connect
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-8">
@@ -194,6 +126,7 @@ const ContactSection = () => {
               </p>
             </div>
 
+            {/* Contact Info Items */}
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
                 <motion.div
@@ -201,22 +134,17 @@ const ContactSection = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.8, delay: 0.4 + index * 0.1 }}
-                  className="flex items-center space-x-4 group"
-                  whileHover={{ x: 10, transition: { duration: 0.3 } }}
+                  className="flex items-center space-x-4 group hover:translate-x-2 transition-transform duration-300"
                 >
-                  <motion.div 
-                    className="w-12 h-12 bg-gradient-to-br from-black/10 to-gray-600/10 dark:from-white/10 dark:to-gray-400/10 rounded-lg flex items-center justify-center text-black dark:text-white group-hover:scale-110 transition-transform duration-300"
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
+                  <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300">
                     {info.icon}
-                  </motion.div>
+                  </div>
                   <div>
-                    <p className="font-medium">{info.label}</p>
+                    <p className="font-medium text-foreground">{info.label}</p>
                     {info.link ? (
                       <a 
                         href={info.link}
-                        className="text-muted-foreground hover:text-black dark:hover:text-white transition-colors"
+                        className="text-muted-foreground hover:text-foreground transition-colors duration-300"
                       >
                         {info.value}
                       </a>
@@ -228,33 +156,30 @@ const ContactSection = () => {
               ))}
             </div>
 
+            {/* Social Links */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
-              <h4 className="font-semibold mb-4">Follow Me</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Follow Me</h4>
               <div className="flex space-x-4">
                 {socialLinks.map((social) => (
-                  <motion.div
+                  <Button 
                     key={social.label}
-                    whileHover={{ 
-                      scale: 1.1, 
-                      rotate: 5,
-                      transition: { duration: 0.3 }
-                    }}
-                    whileTap={{ scale: 0.9 }}
+                    variant="outline" 
+                    size="icon" 
+                    asChild 
+                    className="border-2 hover:border-foreground hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-110"
                   >
-                    <Button variant="outline" size="icon" asChild className="border-2 hover:border-black dark:hover:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
-                      <a 
-                        href={social.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {social.icon}
-                      </a>
-                    </Button>
-                  </motion.div>
+                    <a 
+                      href={social.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {social.icon}
+                    </a>
+                  </Button>
                 ))}
               </div>
             </motion.div>
@@ -266,24 +191,9 @@ const ContactSection = () => {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <Card className="hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-black/10 dark:hover:border-white/10 group relative overflow-hidden">
-              {/* Animated background */}
-              <motion.div
-                className="absolute inset-0 opacity-0 group-hover:opacity-5"
-                animate={{
-                  background: [
-                    'linear-gradient(45deg, transparent, rgba(0,0,0,0.1), transparent)',
-                    'linear-gradient(135deg, transparent, rgba(0,0,0,0.1), transparent)',
-                    'linear-gradient(225deg, transparent, rgba(0,0,0,0.1), transparent)',
-                    'linear-gradient(315deg, transparent, rgba(0,0,0,0.1), transparent)',
-                    'linear-gradient(45deg, transparent, rgba(0,0,0,0.1), transparent)'
-                  ]
-                }}
-                transition={{ duration: 4, repeat: Infinity }}
-              />
-              
+            <Card className="hover:shadow-xl transition-all duration-500 border-2 hover:border-foreground/20">
               <CardHeader>
-                <CardTitle className="bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
+                <CardTitle className="bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
                   Send Message
                 </CardTitle>
               </CardHeader>
@@ -291,30 +201,26 @@ const ContactSection = () => {
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <motion.div
-                        whileFocus={{ scale: 1.02 }}
-                      >
-                        <Input
-                          placeholder="Your Name"
-                          {...register('name')}
-                          className={`transition-all duration-300 ${errors.name ? 'border-destructive' : 'focus:border-black dark:focus:border-white'}`}
-                        />
-                      </motion.div>
+                      <Input
+                        placeholder="Your Name"
+                        {...register('name')}
+                        className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
+                          errors.name ? 'border-destructive' : ''
+                        }`}
+                      />
                       {errors.name && (
                         <p className="text-sm text-destructive mt-1">{errors.name.message}</p>
                       )}
                     </div>
                     <div>
-                      <motion.div
-                        whileFocus={{ scale: 1.02 }}
-                      >
-                        <Input
-                          type="email"
-                          placeholder="Your Email"
-                          {...register('email')}
-                          className={`transition-all duration-300 ${errors.email ? 'border-destructive' : 'focus:border-black dark:focus:border-white'}`}
-                        />
-                      </motion.div>
+                      <Input
+                        type="email"
+                        placeholder="Your Email"
+                        {...register('email')}
+                        className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
+                          errors.email ? 'border-destructive' : ''
+                        }`}
+                      />
                       {errors.email && (
                         <p className="text-sm text-destructive mt-1">{errors.email.message}</p>
                       )}
@@ -322,62 +228,49 @@ const ContactSection = () => {
                   </div>
                   
                   <div>
-                    <motion.div
-                      whileFocus={{ scale: 1.02 }}
-                    >
-                      <Input
-                        placeholder="Subject"
-                        {...register('subject')}
-                        className={`transition-all duration-300 ${errors.subject ? 'border-destructive' : 'focus:border-black dark:focus:border-white'}`}
-                      />
-                    </motion.div>
+                    <Input
+                      placeholder="Subject"
+                      {...register('subject')}
+                      className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
+                        errors.subject ? 'border-destructive' : ''
+                      }`}
+                    />
                     {errors.subject && (
                       <p className="text-sm text-destructive mt-1">{errors.subject.message}</p>
                     )}
                   </div>
                   
                   <div>
-                    <motion.div
-                      whileFocus={{ scale: 1.02 }}
-                    >
-                      <Textarea
-                        placeholder="Your Message"
-                        rows={5}
-                        {...register('message')}
-                        className={`transition-all duration-300 ${errors.message ? 'border-destructive' : 'focus:border-black dark:focus:border-white'}`}
-                      />
-                    </motion.div>
+                    <Textarea
+                      placeholder="Your Message"
+                      rows={5}
+                      {...register('message')}
+                      className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
+                        errors.message ? 'border-destructive' : ''
+                      }`}
+                    />
                     {errors.message && (
                       <p className="text-sm text-destructive mt-1">{errors.message.message}</p>
                     )}
                   </div>
                   
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full group bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 hover:scale-[1.02]"
                   >
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full group bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 transition-all duration-300"
-                    >
-                      {isSubmitting ? (
-                        <div className="flex items-center">
-                          <motion.div 
-                            className="w-4 h-4 border-2 border-white dark:border-black border-t-transparent rounded-full mr-2"
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                          />
-                          Sending...
-                        </div>
-                      ) : (
-                        <>
-                          <Send className="mr-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                          Send Message
-                        </>
-                      )}
-                    </Button>
-                  </motion.div>
+                    {isSubmitting ? (
+                      <div className="flex items-center">
+                        <div className="w-4 h-4 border-2 border-background border-t-transparent rounded-full mr-2 animate-spin" />
+                        Sending...
+                      </div>
+                    ) : (
+                      <>
+                        <Send className="mr-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
+                        Send Message
+                      </>
+                    )}
+                  </Button>
                 </form>
               </CardContent>
             </Card>
