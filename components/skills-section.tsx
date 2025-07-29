@@ -101,7 +101,6 @@ const SkillsSection = () => {
           <motion.div 
             className="w-20 h-1 bg-gradient-to-r from-foreground to-muted-foreground mx-auto mb-8"
             animate={{ 
-              scaleX: [1, 1.2, 1],
               opacity: [0.7, 1, 0.7]
             }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
