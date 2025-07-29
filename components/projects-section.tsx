@@ -11,7 +11,6 @@ import { ExternalLink, Github, Eye } from 'lucide-react';
 const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
     {
@@ -91,45 +90,6 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="py-20 bg-muted/30 relative overflow-hidden">
-      {/* Geometric Background Pattern */}
-      <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.04]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `
-            linear-gradient(30deg, transparent 40%, rgba(0,0,0,0.3) 50%, transparent 60%),
-            linear-gradient(150deg, transparent 40%, rgba(0,0,0,0.3) 50%, transparent 60%),
-            radial-gradient(circle at 70% 30%, rgba(0,0,0,0.2) 2px, transparent 2px)
-          `,
-          backgroundSize: '80px 80px, 80px 80px, 40px 40px'
-        }} />
-      </div>
-      
-      {/* Floating geometric elements */}
-      <motion.div
-        animate={{ 
-          rotate: 360,
-          x: [0, 50, 0],
-          y: [0, -30, 0]
-        }}
-        transition={{ 
-          rotate: { duration: 30, repeat: Infinity, ease: "linear" },
-          x: { duration: 8, repeat: Infinity, ease: "easeInOut" },
-          y: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute top-20 left-20 w-20 h-20 border border-black/5 dark:border-white/5 rounded-full"
-      />
-      
-      <motion.div
-        animate={{ 
-          rotate: -360,
-          scale: [1, 1.3, 1]
-        }}
-        transition={{ 
-          rotate: { duration: 35, repeat: Infinity, ease: "linear" },
-          scale: { duration: 10, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute bottom-32 right-32 w-16 h-16 border border-black/5 dark:border-white/5"
-        style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
-      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         <motion.div
@@ -195,73 +155,32 @@ const ProjectsSection = () => {
               transition={{ duration: 0.8, delay: 0.4 + index * 0.1 }}
               whileHover={{ 
                 y: -15,
-                rotateY: 5,
                 scale: 1.02,
                 transition: { duration: 0.3 }
               }}
               className="group"
             >
               <Card className="h-full overflow-hidden hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-black/10 dark:hover:border-white/10 relative">
-                {/* Animated border effect */}
-                <motion.div
-                  className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100"
-                  animate={{
-                    background: [
-                      'linear-gradient(0deg, transparent, rgba(0,0,0,0.1), transparent)',
-                      'linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent)',
-                      'linear-gradient(180deg, transparent, rgba(0,0,0,0.1), transparent)',
-                      'linear-gradient(270deg, transparent, rgba(0,0,0,0.1), transparent)',
-                      'linear-gradient(0deg, transparent, rgba(0,0,0,0.1), transparent)'
-                    ]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                
                 <div className="relative overflow-hidden">
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                    animate={{
-                      x: ['-100%', '200%']
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      repeatDelay: 3
-                    }}
-                  />
                   <img
                     src={project.image}
                     alt={project.title}
                     className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  <motion.div 
-                    className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
-                    initial={{ backdropFilter: 'blur(0px)' }}
-                    whileHover={{ backdropFilter: 'blur(2px)' }}
-                  >
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
                     <div className="flex space-x-4">
-                      <motion.div
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        whileTap={{ scale: 0.9 }}
-                      >
-                        <Button size="sm" variant="secondary" asChild className="hover:bg-white hover:text-black transition-colors">
-                          <a href={project.github} target="_blank" rel="noopener noreferrer">
-                            <Github className="h-4 w-4" />
-                          </a>
-                        </Button>
-                      </motion.div>
-                      <motion.div
-                        whileHover={{ scale: 1.1, rotate: -5 }}
-                        whileTap={{ scale: 0.9 }}
-                      >
-                        <Button size="sm" variant="secondary" asChild className="hover:bg-white hover:text-black transition-colors">
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
-                        </Button>
-                      </motion.div>
+                      <Button size="sm" variant="secondary" asChild className="hover:bg-white hover:text-black transition-colors">
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-4 w-4" />
+                        </a>
+                      </Button>
+                      <Button size="sm" variant="secondary" asChild className="hover:bg-white hover:text-black transition-colors">
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      </Button>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
                 
                 <CardHeader>
@@ -277,17 +196,9 @@ const ProjectsSection = () => {
                   
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.technologies.slice(0, 3).map((tech, techIndex) => (
-                      <motion.div
-                        key={tech}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: techIndex * 0.1 }}
-                        whileHover={{ scale: 1.1 }}
-                      >
-                        <Badge variant="secondary" className="text-xs hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
-                          {tech}
-                        </Badge>
-                      </motion.div>
+                      <Badge key={tech} variant="secondary" className="text-xs hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors hover:scale-110 transform duration-200">
+                        {tech}
+                      </Badge>
                     ))}
                     {project.technologies.length > 3 && (
                       <Badge variant="outline" className="text-xs">
@@ -298,15 +209,10 @@ const ProjectsSection = () => {
                   
                   <Dialog>
                     <DialogTrigger asChild>
-                      <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <Button variant="outline" className="w-full group border-2 hover:border-black dark:hover:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
-                          <Eye className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
-                          View Details
-                        </Button>
-                      </motion.div>
+                      <Button variant="outline" className="w-full group border-2 hover:border-black dark:hover:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 hover:scale-105 transform">
+                        <Eye className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
+                        View Details
+                      </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-2xl">
                       <DialogHeader>
