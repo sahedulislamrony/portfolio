@@ -66,7 +66,6 @@ const SkillsSection = () => {
           x: { duration: 8, repeat: Infinity, ease: "easeInOut" },
           y: { duration: 6, repeat: Infinity, ease: "easeInOut" }
         }}
-        className="absolute top-20 right-20 w-16 h-16 border border-white/10 rounded-full pointer-events-none"
         className="absolute top-20 right-20 w-16 h-16 border border-border rounded-full pointer-events-none"
       />
       
@@ -107,7 +106,6 @@ const SkillsSection = () => {
             }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Here are the technologies and tools I work with to bring ideas to life
           </p>
@@ -121,7 +119,6 @@ const SkillsSection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             whileHover={{ scale: 1.02 }}
           >
-            <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:shadow-2xl hover:shadow-white/20 transition-all duration-500 backdrop-blur-sm">
             <Card className="bg-card/50 border-border hover:bg-card/80 transition-all duration-500 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="text-foreground">
@@ -173,7 +170,6 @@ const SkillsSection = () => {
                 transition={{ duration: 0.8, delay: 0.6 + index * 0.2 }}
                 whileHover={{ scale: 1.05, rotateY: 5 }}
               >
-                <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:shadow-xl hover:shadow-white/20 transition-all duration-500 backdrop-blur-sm">
                 <Card className="bg-card/50 border-border hover:bg-card/80 transition-all duration-500 backdrop-blur-sm">
                   <CardHeader>
                     <CardTitle className="text-lg text-foreground">
