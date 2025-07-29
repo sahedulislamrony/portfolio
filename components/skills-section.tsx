@@ -42,13 +42,13 @@ const SkillsSection = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-black text-white relative overflow-hidden">
+    <section id="skills" className="py-20 bg-background text-foreground relative overflow-hidden">
       {/* Subtle animated background pattern */}
-      <div className="absolute inset-0 opacity-5">
+      <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.04]">
         <div className="absolute inset-0" style={{
           backgroundImage: `
-            linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%),
-            linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%)
+            linear-gradient(45deg, transparent 40%, rgba(0,0,0,0.5) 50%, transparent 60%),
+            linear-gradient(-45deg, transparent 40%, rgba(0,0,0,0.5) 50%, transparent 60%)
           `,
           backgroundSize: '60px 60px'
         }} />
@@ -67,6 +67,7 @@ const SkillsSection = () => {
           y: { duration: 6, repeat: Infinity, ease: "easeInOut" }
         }}
         className="absolute top-20 right-20 w-16 h-16 border border-white/10 rounded-full pointer-events-none"
+        className="absolute top-20 right-20 w-16 h-16 border border-border rounded-full pointer-events-none"
       />
       
       <motion.div
@@ -78,7 +79,7 @@ const SkillsSection = () => {
           rotate: { duration: 25, repeat: Infinity, ease: "linear" },
           scale: { duration: 7, repeat: Infinity, ease: "easeInOut" }
         }}
-        className="absolute bottom-20 left-20 w-12 h-12 border border-white/10 pointer-events-none"
+        className="absolute bottom-20 left-20 w-12 h-12 border border-border pointer-events-none"
         style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
       />
 
@@ -90,7 +91,7 @@ const SkillsSection = () => {
           className="text-center mb-16"
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent"
             animate={{ 
               backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
             }}
@@ -99,7 +100,7 @@ const SkillsSection = () => {
             Skills & Technologies
           </motion.h2>
           <motion.div 
-            className="w-20 h-1 bg-gradient-to-r from-white to-gray-300 mx-auto mb-8"
+            className="w-20 h-1 bg-gradient-to-r from-foreground to-muted-foreground mx-auto mb-8"
             animate={{ 
               scaleX: [1, 1.2, 1],
               opacity: [0.7, 1, 0.7]
@@ -107,6 +108,7 @@ const SkillsSection = () => {
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Here are the technologies and tools I work with to bring ideas to life
           </p>
         </motion.div>
@@ -120,8 +122,9 @@ const SkillsSection = () => {
             whileHover={{ scale: 1.02 }}
           >
             <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:shadow-2xl hover:shadow-white/20 transition-all duration-500 backdrop-blur-sm">
+            <Card className="bg-card/50 border-border hover:bg-card/80 transition-all duration-500 backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="text-white">
+                <CardTitle className="text-foreground">
                   Technical Proficiency
                 </CardTitle>
               </CardHeader>
@@ -136,13 +139,13 @@ const SkillsSection = () => {
                     whileHover={{ x: 10 }}
                   >
                     <div className="flex justify-between">
-                      <span className="font-medium text-white">{skill.name}</span>
-                      <span className="text-sm text-gray-300">{skill.level}%</span>
+                      <span className="font-medium text-foreground">{skill.name}</span>
+                      <span className="text-sm text-muted-foreground">{skill.level}%</span>
                     </div>
                     <div className="relative">
-                      <div className="w-full bg-white/20 rounded-full h-2">
+                      <div className="w-full bg-muted rounded-full h-2">
                         <motion.div
-                          className="bg-gradient-to-r from-white to-gray-300 h-2 rounded-full"
+                          className="bg-gradient-to-r from-foreground to-muted-foreground h-2 rounded-full"
                           initial={{ width: 0 }}
                           animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
                           transition={{ duration: 1.5, delay: 0.6 + index * 0.2, ease: "easeOut" }}
@@ -171,8 +174,9 @@ const SkillsSection = () => {
                 whileHover={{ scale: 1.05, rotateY: 5 }}
               >
                 <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:shadow-xl hover:shadow-white/20 transition-all duration-500 backdrop-blur-sm">
+                <Card className="bg-card/50 border-border hover:bg-card/80 transition-all duration-500 backdrop-blur-sm">
                   <CardHeader>
-                    <CardTitle className="text-lg text-white">
+                    <CardTitle className="text-lg text-foreground">
                       {category.title}
                     </CardTitle>
                   </CardHeader>
@@ -185,7 +189,7 @@ const SkillsSection = () => {
                           whileTap={{ scale: 0.95 }}
                         >
                           <Badge 
-                            className="bg-white/10 text-white border-white/20 hover:bg-white hover:text-black transition-all duration-300 cursor-pointer"
+                            className="bg-muted text-foreground border-border hover:bg-foreground hover:text-background transition-all duration-300 cursor-pointer"
                           >
                             {skill}
                           </Badge>
@@ -206,7 +210,7 @@ const SkillsSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="text-center"
         >
-          <h3 className="text-2xl font-semibold mb-8 text-white">
+          <h3 className="text-2xl font-semibold mb-8 text-foreground">
             Technologies I Work With
           </h3>
           <div className="flex flex-wrap justify-center gap-3">
@@ -216,7 +220,7 @@ const SkillsSection = () => {
                 className="transform transition-all duration-300 hover:scale-110 hover:-rotate-2"
               >
                 <Badge 
-                  className="text-sm py-2 px-4 bg-white/10 text-white border-white/30 hover:bg-white hover:text-black transition-all duration-300 cursor-pointer border-2 hover:border-white hover:shadow-lg hover:shadow-white/50 select-none"
+                  className="text-sm py-2 px-4 bg-muted text-foreground border-border hover:bg-foreground hover:text-background transition-all duration-300 cursor-pointer border-2 hover:border-foreground select-none"
                 >
                   {tech}
                 </Badge>
