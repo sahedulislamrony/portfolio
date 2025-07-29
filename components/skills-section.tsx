@@ -42,19 +42,7 @@ const SkillsSection = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 relative overflow-hidden">
-      {/* Geometric Background Pattern */}
-      <div className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `
-            radial-gradient(circle at 25% 25%, rgba(0,0,0,0.4) 2px, transparent 2px),
-            radial-gradient(circle at 75% 75%, rgba(0,0,0,0.4) 2px, transparent 2px),
-            linear-gradient(45deg, transparent 48%, rgba(0,0,0,0.1) 50%, transparent 52%)
-          `,
-          backgroundSize: '100px 100px, 100px 100px, 50px 50px'
-        }} />
-      </div>
-      
+    <section id="skills" className="py-20 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -64,16 +52,10 @@ const SkillsSection = () => {
         >
           <motion.h2 
             className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-black via-gray-600 to-black dark:from-white dark:via-gray-400 dark:to-white bg-clip-text text-transparent"
-            animate={{ 
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-            }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
             Skills & Technologies
           </motion.h2>
-          <motion.div 
-            className="w-20 h-1 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 mx-auto mb-8"
-          />
+          <div className="w-20 h-1 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 mx-auto mb-8" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Here are the technologies and tools I work with to bring ideas to life
           </p>
@@ -86,7 +68,7 @@ const SkillsSection = () => {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <Card className="hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-black/10 dark:hover:border-white/10 relative overflow-hidden group">
+            <Card className="hover:shadow-2xl transition-all duration-500">
               <CardHeader>
                 <CardTitle className="bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
                   Technical Proficiency
@@ -100,13 +82,12 @@ const SkillsSection = () => {
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.8, delay: 0.4 + index * 0.1 }}
                     className="space-y-2"
-                    whileHover={{ x: 10 }}
                   >
                     <div className="flex justify-between">
                       <span className="font-medium">{skill.name}</span>
                       <span className="text-sm text-muted-foreground">{skill.level}%</span>
                     </div>
-                    <motion.div className="relative">
+                    <div className="relative">
                       <Progress value={skill.level} className="h-2" />
                       <motion.div
                         className="absolute top-0 left-0 h-2 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 rounded-full"
@@ -114,7 +95,7 @@ const SkillsSection = () => {
                         animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
                         transition={{ duration: 1.5, delay: 0.6 + index * 0.2, ease: "easeOut" }}
                       />
-                    </motion.div>
+                    </div>
                   </motion.div>
                 ))}
               </CardContent>
@@ -134,12 +115,8 @@ const SkillsSection = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.8, delay: 0.6 + index * 0.2 }}
-                whileHover={{ 
-                  scale: 1.02,
-                  transition: { duration: 0.3 }
-                }}
               >
-                <Card className="hover:shadow-xl transition-all duration-500 border-2 border-transparent hover:border-black/10 dark:hover:border-white/10 group">
+                <Card className="hover:shadow-xl transition-all duration-500">
                   <CardHeader>
                     <CardTitle className="text-lg bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
                       {category.title}
@@ -148,18 +125,13 @@ const SkillsSection = () => {
                   <CardContent>
                     <div className="flex flex-wrap gap-2">
                       {category.skills.map((skill) => (
-                        <motion.div
+                        <Badge 
                           key={skill}
-                          whileHover={{ scale: 1.1, rotate: 2 }}
-                          whileTap={{ scale: 0.95 }}
+                          variant="secondary" 
+                          className="hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 cursor-pointer"
                         >
-                          <Badge 
-                            variant="secondary" 
-                            className="hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 cursor-pointer"
-                          >
-                            {skill}
-                          </Badge>
-                        </motion.div>
+                          {skill}
+                        </Badge>
                       ))}
                     </div>
                   </CardContent>
@@ -186,12 +158,6 @@ const SkillsSection = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.5, delay: 1 + index * 0.05 }}
-                whileHover={{ 
-                  scale: 1.2,
-                  rotate: [0, -5, 5, 0],
-                  transition: { duration: 0.3 }
-                }}
-                whileTap={{ scale: 0.9 }}
               >
                 <Badge 
                   variant="outline" 
