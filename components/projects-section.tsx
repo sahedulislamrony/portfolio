@@ -89,27 +89,19 @@ const ProjectsSection = () => {
     : projects.filter(project => project.category === activeCategory);
 
   return (
-    <section id="projects" className="py-20 bg-muted/30 relative overflow-hidden">
-
+    <section id="projects" className="py-20 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <motion.h2 
-            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-black via-gray-600 to-black dark:from-white dark:via-gray-400 dark:to-white bg-clip-text text-transparent"
-            animate={{ 
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-            }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
             Featured Projects
-          </motion.h2>
-          <motion.div 
-            className="w-20 h-1 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 mx-auto mb-8"
-          />
+          </h2>
+          <div className="w-20 h-1 bg-foreground mx-auto mb-8"></div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             A showcase of my recent work and personal projects
           </p>
@@ -119,28 +111,19 @@ const ProjectsSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="flex justify-center mb-12"
         >
-          <div className="flex flex-wrap gap-2 p-1 bg-muted rounded-lg border-2 border-black/5 dark:border-white/5">
+          <div className="flex flex-wrap gap-2 p-1 bg-muted rounded-lg">
             {categories.map((category) => (
-              <motion.div
+              <Button
                 key={category}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                variant={activeCategory === category ? "default" : "ghost"}
+                onClick={() => setActiveCategory(category)}
+                className="transition-all duration-300 hover:scale-105"
               >
-                <Button
-                  variant={activeCategory === category ? "default" : "ghost"}
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-md transition-all duration-300 ${
-                    activeCategory === category 
-                      ? 'bg-black text-white dark:bg-white dark:text-black' 
-                      : 'hover:bg-black/10 dark:hover:bg-white/10'
-                  }`}
-                >
-                  {category}
-                </Button>
-              </motion.div>
+                {category}
+              </Button>
             ))}
           </div>
         </motion.div>
@@ -152,29 +135,35 @@ const ProjectsSection = () => {
               key={project.id}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: 0.4 + index * 0.1 }}
-              whileHover={{ 
-                y: -15,
-                scale: 1.02,
-                transition: { duration: 0.3 }
-              }}
+              transition={{ duration: 0.6, delay: 0.1 * index }}
               className="group"
             >
-              <Card className="h-full overflow-hidden hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-black/10 dark:hover:border-white/10 relative">
+              <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02]">
+                {/* Project Image */}
                 <div className="relative overflow-hidden">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <div className="flex space-x-4">
-                      <Button size="sm" variant="secondary" asChild className="hover:bg-white hover:text-black transition-colors">
+                      <Button 
+                        size="sm" 
+                        variant="secondary" 
+                        asChild 
+                        className="transform hover:scale-110 transition-transform duration-200"
+                      >
                         <a href={project.github} target="_blank" rel="noopener noreferrer">
                           <Github className="h-4 w-4" />
                         </a>
                       </Button>
-                      <Button size="sm" variant="secondary" asChild className="hover:bg-white hover:text-black transition-colors">
+                      <Button 
+                        size="sm" 
+                        variant="secondary" 
+                        asChild 
+                        className="transform hover:scale-110 transition-transform duration-200"
+                      >
                         <a href={project.demo} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="h-4 w-4" />
                         </a>
@@ -184,7 +173,7 @@ const ProjectsSection = () => {
                 </div>
                 
                 <CardHeader>
-                  <CardTitle className="text-xl bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
+                  <CardTitle className="text-xl text-foreground group-hover:text-primary transition-colors duration-300">
                     {project.title}
                   </CardTitle>
                 </CardHeader>
@@ -194,9 +183,14 @@ const ProjectsSection = () => {
                     {project.description}
                   </p>
                   
+                  {/* Technologies */}
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.slice(0, 3).map((tech, techIndex) => (
-                      <Badge key={tech} variant="secondary" className="text-xs hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors hover:scale-110 transform duration-200">
+                    {project.technologies.slice(0, 3).map((tech) => (
+                      <Badge 
+                        key={tech} 
+                        variant="secondary" 
+                        className="text-xs hover:scale-110 transition-transform duration-200 cursor-pointer"
+                      >
                         {tech}
                       </Badge>
                     ))}
@@ -207,10 +201,14 @@ const ProjectsSection = () => {
                     )}
                   </div>
                   
+                  {/* View Details Button */}
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="outline" className="w-full group border-2 hover:border-black dark:hover:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 hover:scale-105 transform">
-                        <Eye className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
+                      <Button 
+                        variant="outline" 
+                        className="w-full hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-105"
+                      >
+                        <Eye className="mr-2 h-4 w-4" />
                         View Details
                       </Button>
                     </DialogTrigger>
@@ -231,20 +229,20 @@ const ProjectsSection = () => {
                           <h4 className="font-semibold mb-2">Technologies Used:</h4>
                           <div className="flex flex-wrap gap-2">
                             {project.technologies.map((tech) => (
-                              <Badge key={tech} variant="secondary">
+                              <Badge key={tech} variant="secondary" className="hover:scale-110 transition-transform duration-200">
                                 {tech}
                               </Badge>
                             ))}
                           </div>
                         </div>
                         <div className="flex space-x-4 pt-4">
-                          <Button asChild>
+                          <Button asChild className="hover:scale-105 transition-transform duration-200">
                             <a href={project.github} target="_blank" rel="noopener noreferrer">
                               <Github className="mr-2 h-4 w-4" />
                               View Code
                             </a>
                           </Button>
-                          <Button variant="outline" asChild>
+                          <Button variant="outline" asChild className="hover:scale-105 transition-transform duration-200">
                             <a href={project.demo} target="_blank" rel="noopener noreferrer">
                               <ExternalLink className="mr-2 h-4 w-4" />
                               Live Demo
