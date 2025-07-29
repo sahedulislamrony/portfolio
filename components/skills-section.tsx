@@ -206,32 +206,21 @@ const SkillsSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="text-center"
         >
-          <motion.h3 
-            className="text-2xl font-semibold mb-8 text-white"
-           
-          >
+          <h3 className="text-2xl font-semibold mb-8 text-white">
             Technologies I Work With
-          </motion.h3>
+          </h3>
           <div className="flex flex-wrap justify-center gap-3">
             {technologies.map((tech, index) => (
-              <motion.div
+              <div
                 key={tech}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.5, delay: 1 + index * 0.05 }}
-                whileHover={{ 
-                  scale: 1.1, 
-                  rotate: [0, -5, 5, 0],
-                  transition: { duration: 0.3 }
-                }}
-                whileTap={{ scale: 0.95 }}
+                className="transform transition-all duration-300 hover:scale-110 hover:-rotate-2"
               >
                 <Badge 
-                  className="text-sm py-2 px-4 bg-white/10 text-white border-white/30 hover:bg-white hover:text-black transition-all duration-300 cursor-pointer border-2 hover:border-white hover:shadow-lg hover:shadow-white/50"
+                  className="text-sm py-2 px-4 bg-white/10 text-white border-white/30 hover:bg-white hover:text-black transition-all duration-300 cursor-pointer border-2 hover:border-white hover:shadow-lg hover:shadow-white/50 select-none"
                 >
                   {tech}
                 </Badge>
-              </motion.div>
+              </div>
             ))}
           </div>
         </motion.div>
