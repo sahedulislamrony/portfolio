@@ -146,10 +146,7 @@ const ContactSection = () => {
         >
           <motion.h2 
             className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-black via-gray-600 to-black dark:from-white dark:via-gray-400 dark:to-white bg-clip-text text-transparent"
-            animate={{ 
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-            }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+           
           >
             Get In Touch
           </motion.h2>
