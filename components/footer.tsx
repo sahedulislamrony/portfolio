@@ -21,7 +21,7 @@ const Footer = () => {
             transition={{ duration: 0.8 }}
             className="space-y-4"
           >
-            <h3 className="text-2xl font-bold">Sahedul Islam</h3>
+            <h3 className="text-2xl font-bold">Sahedul Islam Rony</h3>
             <p className="text-muted-foreground max-w-md">
               Full Stack Developer passionate about creating exceptional digital experiences
             </p>
