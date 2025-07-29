@@ -57,10 +57,10 @@ const Footer = () => {
             className="border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between w-full text-sm text-muted-foreground"
           >
             <p className="flex items-center">
-              Made with <Heart className="h-4 w-4 mx-1 text-red-500" /> using Next.js & TailwindCSS
+              Made with <Heart className="h-4 w-4 mx-1 text-red-500" />
             </p>
             <p className="mt-2 sm:mt-0">
-              © {currentYear} Sahedul Islam. All rights reserved.
+              © {currentYear} Sahedul Islam Rony. All rights reserved.
             </p>
           </motion.div>
         </div>
