@@ -66,73 +66,19 @@ const ExperienceSection = () => {
   ];
 
   return (
-    <section id="experience" className="py-20 relative overflow-hidden">
-      {/* Geometric Background Pattern */}
-      <div className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `
-            linear-gradient(60deg, transparent 30%, rgba(0,0,0,0.4) 50%, transparent 70%),
-            linear-gradient(-60deg, transparent 30%, rgba(0,0,0,0.4) 50%, transparent 70%),
-            radial-gradient(circle at 30% 70%, rgba(0,0,0,0.3) 1px, transparent 1px)
-          `,
-          backgroundSize: '120px 120px, 120px 120px, 60px 60px'
-        }} />
-      </div>
-      
-      {/* Animated floating elements */}
-      <motion.div
-        animate={{ 
-          rotate: 360,
-          x: [0, 30, 0],
-          y: [0, -20, 0]
-        }}
-        transition={{ 
-          rotate: { duration: 25, repeat: Infinity, ease: "linear" },
-          x: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-          y: { duration: 5, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute top-40 right-16 w-14 h-14 border border-black/5 dark:border-white/5 rounded-full"
-      />
-      
-      <motion.div
-        animate={{ 
-          rotate: -360,
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.7, 0.3]
-        }}
-        transition={{ 
-          rotate: { duration: 30, repeat: Infinity, ease: "linear" },
-          scale: { duration: 8, repeat: Infinity, ease: "easeInOut" },
-          opacity: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute bottom-40 left-16 w-10 h-10 border border-black/5 dark:border-white/5"
-        style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
-      />
-
+    <section id="experience" className="py-20 bg-background text-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <motion.h2 
-            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-black via-gray-600 to-black dark:from-white dark:via-gray-400 dark:to-white bg-clip-text text-transparent"
-            animate={{ 
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-            }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
             Work Experience
-          </motion.h2>
-          <motion.div 
-            className="w-20 h-1 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 mx-auto mb-8"
-            animate={{ 
-              scaleX: [0, 1, 0],
-              rotateY: [0, 180, 360]
-            }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          />
+          </h2>
+          <div className="w-20 h-1 bg-foreground mx-auto mb-8" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             My professional journey and the impact I've made along the way
           </p>
@@ -140,17 +86,7 @@ const ExperienceSection = () => {
 
         <div className="relative">
           {/* Timeline line */}
-          <motion.div 
-            className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-black via-gray-500 to-black dark:from-white dark:via-gray-500 dark:to-white md:transform md:-translate-x-px"
-            animate={{
-              background: [
-                'linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.4), rgba(0,0,0,0.8))',
-                'linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8), rgba(0,0,0,0.4))',
-                'linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.4), rgba(0,0,0,0.8))'
-              ]
-            }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border md:transform md:-translate-x-px" />
 
           <div className="space-y-12">
             {experiences.map((experience, index) => (
@@ -164,51 +100,15 @@ const ExperienceSection = () => {
                 }`}
               >
                 {/* Timeline dot */}
-                <motion.div 
-                  className="absolute left-4 md:left-1/2 w-4 h-4 bg-black dark:bg-white rounded-full transform -translate-x-2 md:-translate-x-2 z-10 border-2 border-white dark:border-black"
-                  animate={{
-                    scale: [1, 1.3, 1],
-                    boxShadow: [
-                      '0 0 0 0 rgba(0,0,0,0.4)',
-                      '0 0 0 10px rgba(0,0,0,0.1)',
-                      '0 0 0 0 rgba(0,0,0,0)'
-                    ]
-                  }}
-                  transition={{ 
-                    duration: 2, 
-                    repeat: Infinity, 
-                    delay: index * 0.5,
-                    ease: "easeInOut" 
-                  }}
-                />
+                <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-foreground rounded-full transform -translate-x-2 md:-translate-x-2 z-10 border-2 border-background" />
 
                 {/* Content */}
                 <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'} ml-12 md:ml-0`}>
-                  <motion.div
-                    whileHover={{ 
-                      scale: 1.02,
-                      rotateY: index % 2 === 0 ? 2 : -2,
-                      transition: { duration: 0.3 }
-                    }}
-                  >
-                    <Card className="hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-black/10 dark:hover:border-white/10 group relative overflow-hidden">
-                      {/* Animated background effect */}
-                      <motion.div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-5"
-                        animate={{
-                          background: [
-                            `linear-gradient(${45 + index * 30}deg, transparent, rgba(0,0,0,0.1), transparent)`,
-                            `linear-gradient(${225 + index * 30}deg, transparent, rgba(0,0,0,0.1), transparent)`,
-                            `linear-gradient(${45 + index * 30}deg, transparent, rgba(0,0,0,0.1), transparent)`
-                          ]
-                        }}
-                        transition={{ duration: 3, repeat: Infinity }}
-                      />
-                      
+                  <Card className="hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-2 hover:border-foreground/20">
                     <CardHeader>
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                          <CardTitle className="text-xl mb-2 bg-gradient-to-r from-black to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
+                          <CardTitle className="text-xl mb-2 text-foreground">
                             {experience.title}
                           </CardTitle>
                           <div className="flex items-center text-muted-foreground mb-2">
@@ -220,13 +120,10 @@ const ExperienceSection = () => {
                             <span>{experience.location}</span>
                           </div>
                         </div>
-                        <motion.div 
-                          className="flex items-center text-sm bg-gradient-to-r from-black/5 to-gray-600/5 dark:from-white/5 dark:to-gray-400/5 px-3 py-1 rounded-full border border-black/10 dark:border-white/10"
-                          whileHover={{ scale: 1.05 }}
-                        >
+                        <div className="flex items-center text-sm bg-muted px-3 py-1 rounded-full border border-border">
                           <Calendar className="h-4 w-4 mr-2" />
                           {experience.period}
-                        </motion.div>
+                        </div>
                       </div>
                     </CardHeader>
                     
@@ -236,44 +133,32 @@ const ExperienceSection = () => {
                       </p>
                       
                       <div>
-                        <h4 className="font-semibold mb-2">Key Achievements:</h4>
+                        <h4 className="font-semibold mb-2 text-foreground">Key Achievements:</h4>
                         <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
                           {experience.achievements.map((achievement, i) => (
-                            <motion.li 
-                              key={i}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                              transition={{ delay: index * 0.2 + i * 0.1 }}
-                              whileHover={{ x: 5, color: '#000' }}
-                            >
+                            <li key={i} className="hover:text-foreground transition-colors duration-200">
                               {achievement}
-                            </motion.li>
+                            </li>
                           ))}
                         </ul>
                       </div>
                       
                       <div>
-                        <h4 className="font-semibold mb-2">Technologies:</h4>
+                        <h4 className="font-semibold mb-2 text-foreground">Technologies:</h4>
                         <div className="flex flex-wrap gap-2">
                           {experience.technologies.map((tech) => (
-                            <motion.div
+                            <Badge 
                               key={tech}
-                              whileHover={{ scale: 1.1, rotate: 2 }}
-                              whileTap={{ scale: 0.95 }}
+                              variant="secondary" 
+                              className="text-xs hover:scale-110 hover:bg-foreground hover:text-background transition-all duration-200 cursor-pointer"
                             >
-                              <Badge 
-                                variant="secondary" 
-                                className="text-xs hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 cursor-pointer"
-                              >
-                                {tech}
-                              </Badge>
-                            </motion.div>
+                              {tech}
+                            </Badge>
                           ))}
                         </div>
                       </div>
                     </CardContent>
                   </Card>
-                  </motion.div>
                 </div>
               </motion.div>
             ))}
