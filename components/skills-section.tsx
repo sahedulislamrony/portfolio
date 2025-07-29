@@ -208,14 +208,7 @@ const SkillsSection = () => {
         >
           <motion.h3 
             className="text-2xl font-semibold mb-8 text-white"
-            animate={{ 
-              textShadow: [
-                '0 0 10px rgba(255,255,255,0.5)',
-                '0 0 20px rgba(255,255,255,0.8)',
-                '0 0 10px rgba(255,255,255,0.5)'
-              ]
-            }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+           
           >
             Technologies I Work With
           </motion.h3>
