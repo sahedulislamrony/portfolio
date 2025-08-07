@@ -1,22 +1,30 @@
 "use client";
 
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { toast } from 'sonner';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { motion, useInView } from "framer-motion";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  Twitter,
+} from "lucide-react";
+import { useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import * as z from "zod";
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  subject: z.string().min(5, 'Subject must be at least 5 characters'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  subject: z.string().min(5, "Subject must be at least 5 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -30,21 +38,21 @@ const ContactSection = () => {
     register,
     handleSubmit,
     formState: { errors },
-    reset
+    reset,
   } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema)
+    resolver: zodResolver(contactSchema),
   });
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      toast.success('Message sent successfully! I\'ll get back to you soon.');
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      toast.success("Message sent successfully! I'll get back to you soon.");
       reset();
     } catch (error) {
-      toast.error('Failed to send message. Please try again.');
+      toast.error("Failed to send message. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -55,42 +63,45 @@ const ContactSection = () => {
       icon: <Mail className="h-5 w-5" />,
       label: "Email",
       value: "hello@sahedul.me",
-      link: "mailto:hello@sahedul.me"
+      link: "mailto:hello@sahedul.me",
     },
     {
       icon: <Phone className="h-5 w-5" />,
       label: "Phone",
       value: "+1 (555) 123-4567",
-      link: "tel:+15551234567"
+      link: "tel:+15551234567",
     },
     {
       icon: <MapPin className="h-5 w-5" />,
       label: "Location",
       value: "New York, NY",
-      link: null
-    }
+      link: null,
+    },
   ];
 
   const socialLinks = [
     {
       icon: <Github className="h-5 w-5" />,
       label: "GitHub",
-      link: "https://github.com"
+      link: "https://github.com",
     },
     {
       icon: <Linkedin className="h-5 w-5" />,
       label: "LinkedIn",
-      link: "https://linkedin.com"
+      link: "https://linkedin.com",
     },
     {
       icon: <Twitter className="h-5 w-5" />,
       label: "Twitter",
-      link: "https://twitter.com"
-    }
+      link: "https://twitter.com",
+    },
   ];
 
   return (
-    <section id="contact" className="py-20 bg-muted/30 relative overflow-hidden">
+    <section
+      id="contact"
+      className="py-20 bg-muted/30 relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         {/* Header */}
         <motion.div
@@ -104,7 +115,8 @@ const ContactSection = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-foreground to-muted-foreground mx-auto mb-8" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to start your next project? Let's discuss how we can work together to bring your ideas to life.
+            Ready to start your next project? Let's discuss how we can work
+            together to bring your ideas to life.
           </p>
         </motion.div>
 
@@ -121,8 +133,9 @@ const ContactSection = () => {
                 Let's Connect
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                I'm always interested in hearing about new opportunities and exciting projects. 
-                Whether you have a question or just want to say hi, I'll do my best to get back to you!
+                I'm always interested in hearing about new opportunities and
+                exciting projects. Whether you have a question or just want to
+                say hi, I'll do my best to get back to you!
               </p>
             </div>
 
@@ -132,7 +145,9 @@ const ContactSection = () => {
                 <motion.div
                   key={info.label}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  animate={
+                    isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+                  }
                   transition={{ duration: 0.8, delay: 0.4 + index * 0.1 }}
                   className="flex items-center space-x-4 group hover:translate-x-2 transition-transform duration-300"
                 >
@@ -142,7 +157,7 @@ const ContactSection = () => {
                   <div>
                     <p className="font-medium text-foreground">{info.label}</p>
                     {info.link ? (
-                      <a 
+                      <a
                         href={info.link}
                         className="text-muted-foreground hover:text-foreground transition-colors duration-300"
                       >
@@ -165,14 +180,14 @@ const ContactSection = () => {
               <h4 className="font-semibold mb-4 text-foreground">Follow Me</h4>
               <div className="flex space-x-4">
                 {socialLinks.map((social) => (
-                  <Button 
+                  <Button
                     key={social.label}
-                    variant="outline" 
-                    size="icon" 
-                    asChild 
+                    variant="outline"
+                    size="icon"
+                    asChild
                     className="border-2 hover:border-foreground hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-110"
                   >
-                    <a 
+                    <a
                       href={social.link}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -203,57 +218,65 @@ const ContactSection = () => {
                     <div>
                       <Input
                         placeholder="Your Name"
-                        {...register('name')}
+                        {...register("name")}
                         className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
-                          errors.name ? 'border-destructive' : ''
+                          errors.name ? "border-destructive" : ""
                         }`}
                       />
                       {errors.name && (
-                        <p className="text-sm text-destructive mt-1">{errors.name.message}</p>
+                        <p className="text-sm text-destructive mt-1">
+                          {errors.name.message}
+                        </p>
                       )}
                     </div>
                     <div>
                       <Input
                         type="email"
                         placeholder="Your Email"
-                        {...register('email')}
+                        {...register("email")}
                         className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
-                          errors.email ? 'border-destructive' : ''
+                          errors.email ? "border-destructive" : ""
                         }`}
                       />
                       {errors.email && (
-                        <p className="text-sm text-destructive mt-1">{errors.email.message}</p>
+                        <p className="text-sm text-destructive mt-1">
+                          {errors.email.message}
+                        </p>
                       )}
                     </div>
                   </div>
-                  
+
                   <div>
                     <Input
                       placeholder="Subject"
-                      {...register('subject')}
+                      {...register("subject")}
                       className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
-                        errors.subject ? 'border-destructive' : ''
+                        errors.subject ? "border-destructive" : ""
                       }`}
                     />
                     {errors.subject && (
-                      <p className="text-sm text-destructive mt-1">{errors.subject.message}</p>
+                      <p className="text-sm text-destructive mt-1">
+                        {errors.subject.message}
+                      </p>
                     )}
                   </div>
-                  
+
                   <div>
                     <Textarea
                       placeholder="Your Message"
                       rows={5}
-                      {...register('message')}
+                      {...register("message")}
                       className={`transition-all duration-300 hover:border-foreground/50 focus:border-foreground ${
-                        errors.message ? 'border-destructive' : ''
+                        errors.message ? "border-destructive" : ""
                       }`}
                     />
                     {errors.message && (
-                      <p className="text-sm text-destructive mt-1">{errors.message.message}</p>
+                      <p className="text-sm text-destructive mt-1">
+                        {errors.message.message}
+                      </p>
                     )}
                   </div>
-                  
+
                   <Button
                     type="submit"
                     disabled={isSubmitting}
