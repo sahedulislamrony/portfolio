@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun, Github, Linkedin, Mail } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import { scrollToSection } from "@/lib/scrollTOSection";
 
 type NavItem = {
   id: string;
@@ -17,7 +18,8 @@ type MobileNavigationProps = {
   activeSection: string;
   githubURL: string;
   linkedinURL: string;
-  scrollToSection: (sectionId: string) => void;
+  emailURL: string;
+  scrollTo: (sectionId: string) => void;
 };
 
 const navItems: NavItem[] = [
@@ -41,17 +43,16 @@ export default function Navigation() {
   const twitterURL = process.env.NEXT_PUBLIC_TWITTER_URL || "https://x.com/";
   const emailURL = process.env.NEXT_PUBLIC_EMAIL_URL || "#";
 
+  const scrollTo = (sectionId: string) => {
+    scrollToSection(sectionId, () => {
+      setActiveSection(sectionId);
+      setIsOpen(false);
+    });
+  };
+
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setIsOpen(false);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,9 +82,9 @@ export default function Navigation() {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b"
+      className="fixed top-0 left-0 right-0 z-50   "
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-background/80 backdrop-blur-md sm:rounded-full border-b sm:border border-border sm:mt-5">
         <div className="flex justify-between items-center h-16">
           <motion.div
             initial={{ opacity: 0 }}
@@ -98,7 +99,7 @@ export default function Navigation() {
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => scrollTo(item.id)}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-primary ${
                   activeSection === item.id
                     ? "text-primary"
@@ -109,13 +110,24 @@ export default function Navigation() {
               </button>
             ))}
 
-            <div className="flex items-center space-x-2">
-              <Button variant="ghost" size="icon" asChild>
+            <div className="flex items-center space-x-2 ">
+              <div className="w-[0.4px] h-6 bg-gray-400 mr-4" />
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                className="rounded-full"
+              >
                 <a href={githubURL} target="_blank" rel="noopener noreferrer">
                   <Github className="h-4 w-4" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                className="rounded-full"
+              >
                 <a href={linkedinURL} target="_blank" rel="noopener noreferrer">
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -124,6 +136,7 @@ export default function Navigation() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="rounded-full"
               >
                 {theme === "dark" ? (
                   <Sun className="h-4 w-4" />
@@ -140,7 +153,7 @@ export default function Navigation() {
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="mr-2"
+              className="mr-2 rounded-full"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4" />
@@ -152,6 +165,7 @@ export default function Navigation() {
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
+              className="rounded-full"
             >
               {isOpen ? (
                 <X className="h-6 w-6" />
@@ -169,7 +183,8 @@ export default function Navigation() {
         activeSection={activeSection}
         githubURL={githubURL}
         linkedinURL={linkedinURL}
-        scrollToSection={scrollToSection}
+        emailURL={emailURL}
+        scrollTo={scrollTo}
       />
     </motion.nav>
   );
@@ -181,7 +196,8 @@ const MobileNavigation = ({
   activeSection,
   githubURL,
   linkedinURL,
-  scrollToSection,
+  emailURL,
+  scrollTo,
 }: MobileNavigationProps) => {
   return (
     <AnimatePresence>
@@ -196,7 +212,7 @@ const MobileNavigation = ({
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => scrollTo(item.id)}
                 className={`block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-colors hover:text-primary ${
                   activeSection === item.id
                     ? "text-primary bg-muted"
@@ -218,7 +234,7 @@ const MobileNavigation = ({
                 </a>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <a href="mailto:your.email@example.com">
+                <a href={emailURL} target="_blank" rel="noopener noreferrer">
                   <Mail className="h-4 w-4" />
                 </a>
               </Button>
